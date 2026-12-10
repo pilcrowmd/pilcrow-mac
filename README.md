@@ -6,12 +6,18 @@ Built for the age of AI agents: it watches your folders, shows every new or chan
 within a second (for folders on your Mac's disk), and, with File history turned on, keeps
 earlier versions so you can see exactly what changed.
 
-**[Download PilcrowMD 0.4 (Mac)](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.4)** ·
+**[Download PilcrowMD 0.4.1 (Mac)](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.4.1)** ·
 macOS 14 or later · free beta · [How to install](INSTALL.md)
 
 ![A runbook an agent has just edited: a banner says it changed since you last read it, and each change is highlighted in the page](images/changed-highlights.png)
 
 ---
+
+## New in 0.4.1
+
+History now keeps versions only of notes in My folders, moved or renamed folders keep their
+History, and a crash after Replace All is fixed. All changes:
+[0.4.1 release notes](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.4.1).
 
 ## New in 0.4
 
@@ -69,10 +75,11 @@ changed, compare versions and go back to an older one.
   Restore one, and the file as it is now and any unsaved edits are kept in History first.
 
 File history is off until you turn it on: PilcrowMD asks once, at first launch. Once it is on,
-it keeps copies of all files in folders added to My folders, so a change an agent makes to a note
-you only read is kept too. In Settings under History you can change which files (files you
-save, every file you open, or all files in folders added to My folders), how long copies are kept
-(10, 20 or 30 days) and how much space they may use (50 to 500 MB). Copies stay on your Mac.
+it tracks only files in folders added to My folders, so a change an agent makes to a note you
+only read is kept too. A file outside My folders gets no new versions; copies it already has
+stay. In Settings under History you can change which of those files are kept (files you save,
+every file you open, or all files), how long copies are kept (10, 20 or 30 days) and how much
+space they may use (50 to 500 MB). Copies stay on your Mac.
 
 PilcrowMD keeps every change to a note you have open. For a note that is not open, it keeps one version per save when saves are at least a second apart; if another app saves faster, some in-between versions are not kept.
 

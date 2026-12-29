@@ -6,18 +6,22 @@ Built for the age of AI agents: it watches your folders, shows every new or chan
 within a second (for folders on your Mac's disk), and, with File history turned on, keeps
 earlier versions so you can see exactly what changed.
 
-**[Download PilcrowMD 0.4.1 (Mac)](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.4.1)** ·
+**[Download PilcrowMD 0.5.1 (Mac)](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.5.1)** ·
 macOS 14 or later · free beta · [How to install](INSTALL.md)
 
 ![A runbook an agent has just edited: a banner says it changed since you last read it, and each change is highlighted in the page](images/changed-highlights.png)
 
 ---
 
-## New in 0.4.1
+## New in 0.5.1
 
-History now keeps versions only of notes in My folders, moved or renamed folders keep their
-History, and a crash after Replace All is fixed. All changes:
-[0.4.1 release notes](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.4.1).
+History now keeps its copies in a folder you choose, which you can see in Finder. If History
+is on, PilcrowMD asks once where to keep them; Not Now turns History off and deletes nothing.
+Files over 50 MB are not opened, and before saving, PilcrowMD checks the file's contents on
+disk. All changes: [0.5.1 release notes](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.5.1).
+
+In 0.4.1: History only for notes in My folders, and a fixed crash after Replace All
+([0.4.1 release notes](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.4.1)).
 
 ## New in 0.4
 
@@ -25,7 +29,8 @@ History, and a crash after Replace All is fixed. All changes:
   you give it. Reading and writing work as before.
 - **Your folders, settings and history move with you.** The first time 0.4 opens, macOS moves
   PilcrowMD's data into the app's own container. My folders, Recent, History, recovery copies,
-  reading positions and settings are all kept.
+  reading positions and settings are all kept. (Since 0.5.1, History copies are kept in a
+  folder you choose instead.)
 - **Pictures beside a note you opened from outside My folders.** A short line under the note
   says the pictures are outside My folders. Click Allow Folder…, then Allow. You do this once
   per folder, and PilcrowMD remembers it after you quit.
@@ -62,8 +67,8 @@ All changes: [release notes](https://github.com/pilcrowmd/pilcrow-mac/releases/t
 
 ![An agent edits a runbook you are reading: a banner says it changed, Highlight changes marks each change, Compare shows the two versions side by side, and the History window lists every stored version](images/file-history.gif)
 
-New in 0.3. PilcrowMD keeps earlier versions of your notes on your Mac, so you can see what
-changed, compare versions and go back to an older one.
+New in 0.3. PilcrowMD keeps earlier versions of your notes in a folder you choose on your Mac, so you can
+see what changed, compare versions and go back to an older one.
 
 - **See what changed.** When a note changed since you last read it, a banner says so. Click
   Highlight changes and every change is highlighted in the page: blue where text was added,
@@ -74,12 +79,19 @@ changed, compare versions and go back to an older one.
 - **Go back.** The History window lists every stored version, who changed it and how much.
   Restore one, and the file as it is now and any unsaved edits are kept in History first.
 
-File history is off until you turn it on: PilcrowMD asks once, at first launch. Once it is on,
+File history is off until you turn it on by choosing a folder for its copies: PilcrowMD asks
+once, at first launch (**Choose Folder…** or **Not Now**). Once it is on,
 it tracks only files in folders added to My folders, so a change an agent makes to a note you
 only read is kept too. A file outside My folders gets no new versions; copies it already has
 stay. In Settings under History you can change which of those files are kept (files you save,
 every file you open, or all files), how long copies are kept (10, 20 or 30 days) and how much
-space they may use (50 to 500 MB). Copies stay on your Mac.
+space they may use (50 to 500 MB).
+
+Copies stay on this Mac, in the folder you chose, for example Documents › PilcrowMD History.
+They are never uploaded. Settings under History shows that folder, with Change… and Show in
+Finder. PilcrowMD looks after it, so do not edit or move the files in it. If the folder is
+renamed, moved or deleted, History pauses and says so until you choose the folder again with
+Change….
 
 PilcrowMD keeps every change to a note you have open. For a note that is not open, it keeps one version per save when saves are at least a second apart; if another app saves faster, some in-between versions are not kept.
 
@@ -218,7 +230,8 @@ PilcrowMD is signed and notarized by Apple. Every step, with a picture:
 [INSTALL.md](INSTALL.md).
 
 To remove it, drag it to the Trash. To remove its data too, delete the folder
-`~/Library/Containers/com.pilcrowmd.mac/` (in Finder: Go › Go to Folder…).
+`~/Library/Containers/com.pilcrowmd.mac/` (in Finder: Go › Go to Folder…). That does not remove
+your History folder, the one you chose; delete it yourself if you no longer want the copies.
 0.3.x kept its data in `~/Library/Preferences/com.pilcrowmd.mac.plist` and
 `~/Library/Application Support/PilcrowMac/`; 0.4 moves it into that container on first open.
 
@@ -230,8 +243,10 @@ To remove it, drag it to the Trash. To remove its data too, delete the folder
   are saved exactly as they were.
 - **A lone carriage return becomes a line break** when you save.
 - **Saving breaks hard links.** Aliases and symbolic links are not affected.
-- **"Changed" means date or size.** A tool that rewrites a file with exactly the same date and
-  size is not noticed.
+- **"Changed" marks go by date or size.** A tool that rewrites a file with exactly the same
+  date and size is not marked as changed. Before saving, PilcrowMD does check the contents.
+- **Files over 50 MB are not opened.** The message does not yet give the reason: it only says
+  that the file could not be opened.
 - **Only UTF-8 files open.** Other encodings are refused with a message saying so.
 - **Some characters do not draw inside maths:** curly double quotes and `\blacksquare`.
   The formula then shows as its source text; nothing is lost.

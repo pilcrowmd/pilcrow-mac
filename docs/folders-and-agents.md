@@ -140,7 +140,7 @@ into a project folder while you read and review them in PilcrowMD.
 - If you are editing a note and the agent saves the same file, you get the banner and,
   when you save, the box above. Nothing is lost without you choosing it.
 
-With File history turned on (Settings › History), PilcrowMD keeps earlier versions of notes in My folders for 10 to 30 days, on your Mac, marks what changed since you last read a note (Highlight changes) and compares versions side by side (Compare).
+With File history turned on (Settings › History), PilcrowMD keeps earlier versions of notes in My folders for 10 to 30 days, in a folder you choose on your Mac, marks what changed since you last read a note (Highlight changes) and compares versions side by side (Compare).
 
 What PilcrowMD does **not** do yet:
 

@@ -2,7 +2,8 @@
 
 PilcrowMD opens your files and writes them back. It does not upload anything, and does
 not change what you wrote unless you edit it. With File history turned on (Settings › History),
-it keeps copies of earlier versions of notes in My folders, on your Mac only. This page lists
+it keeps copies of earlier versions of notes in My folders, on your Mac only, in a folder you
+choose. It is off until you choose one. This page lists
 every rule the app follows when it saves, in plain words, so you can check them.
 
 ---
@@ -26,8 +27,9 @@ every rule the app follows when it saves, in plain words, so you can check them.
 
 1. You press ⌘S (or close, quit, or leave the note and choose Save).
 2. If you made no edits, nothing happens.
-3. PilcrowMD checks the file on disk. If its date or size changed since the app last read
-   or wrote it, you get the box: **Save As… / Overwrite / Cancel**.
+3. PilcrowMD checks the file on disk: its date and size, and then its contents. If another
+   app changed it since the app last read or wrote it, you get the box:
+   **Save As… / Overwrite / Cancel**.
 4. The text is written to a staging file in the app's own folder and flushed to disk.
 5. A copy is placed next to your file and swapped in with one system call.
 6. The status line shows *"Saved name.md"*.
@@ -66,8 +68,9 @@ These are not hidden. They are also listed under [Known issues](../README.md#kno
 - **A lone carriage return (CR) inside a line becomes a line break** when you save.
 - **Hard links break on save.** Other hard-linked names keep the old text.
 - **Only UTF-8 files open.** Other encodings are refused with a general error message.
-- **"Changed" means date or size.** A tool that rewrites a file keeping the exact same date
-  and size is not detected.
+- **"Changed" marks go by date or size.** A tool that rewrites a file keeping the exact same
+  date and size is not marked as changed. Before saving, PilcrowMD does check the contents.
+- **Files over 50 MB are not opened.** The message does not yet give the reason.
 - **No file locking.** Two apps can still write the same file. PilcrowMD only promises it
   will not overwrite the other app's work without asking you.
 
@@ -81,11 +84,18 @@ Since 0.4 the app runs in Apple's App Sandbox, so all of its own data is in one 
 | What | Where, inside that folder |
 |---|---|
 | Settings, Recent, My folders | `Data/Library/Preferences/com.pilcrowmd.mac.plist` |
-| File history (Settings › History, Show in Finder), recovery copies of unsaved edits, reading positions | `Data/Library/Application Support/com.pilcrowmd.mac/` |
+| Recovery copies of unsaved edits, reading positions | `Data/Library/Application Support/com.pilcrowmd.mac/` |
 | N/U marks for added folders | `Data/Library/Application Support/PilcrowMac/NoteMarks/` |
 | Staging files for saves in progress | `Data/Library/Application Support/PilcrowMac/PendingSaves/` |
 
-All of the app's own data is in that folder. To remove it, delete it from Applications and
-delete that folder.
+File history copies are not in that folder. They are in the folder you chose (Settings ›
+History, Show in Finder), for example Documents › PilcrowMD History. If you upgraded from 0.4.1
+and did not choose a folder, the old copies stay where they were, in
+`Data/Library/Application Support/com.pilcrowmd.mac/History/` inside the folder above.
+
+Apart from those History copies, all of the app's own data is in the folder above. To remove
+it, delete the app from Applications and delete that folder. This does not remove your History
+folder; delete it yourself if you no longer want the copies.
+
 0.3.x kept the same data in `~/Library/Preferences/` and `~/Library/Application Support/`; the
 first open of 0.4 moves it into the container.

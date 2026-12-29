@@ -28,4 +28,4 @@
 9. Downloading, installing or running the application constitutes acceptance of these terms.
 10. This license is governed by Polish law.
 
-© 2026 Paweł Leks. All rights reserved.
+© 2026 PilcrowMD. All rights reserved.

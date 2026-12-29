@@ -28,7 +28,7 @@ You never lose work without choosing to. **Cancel** writes nothing.
 
 ## Good to know
 
-- With File history turned on (Settings › History), PilcrowMD keeps earlier versions of notes in My folders for 10 to 30 days, on your Mac, marks what changed since you last read a note (Highlight changes) and compares versions side by side (Compare).
+- With File history turned on (Settings › History), PilcrowMD keeps earlier versions of notes in My folders for 10 to 30 days, in a folder you choose on your Mac, marks what changed since you last read a note (Highlight changes) and compares versions side by side (Compare).
 
 Everything in detail: [Folders and agents](../folders-and-agents.md) · [Your files are safe](../your-files-are-safe.md)
 

@@ -6,19 +6,28 @@ Built for the age of AI agents: it watches your folders, shows every new or chan
 within a second (for folders on your Mac's disk), and, with File history turned on, keeps
 earlier versions so you can see exactly what changed.
 
-**[Download PilcrowMD 0.5.1 (Mac)](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.5.1)** ·
+**[Download PilcrowMD 0.6 (Mac)](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.6)** ·
 macOS 14 or later · free beta · [How to install](INSTALL.md)
 
 ![A runbook an agent has just edited: a banner says it changed since you last read it, and each change is highlighted in the page](images/changed-highlights.png)
 
 ---
 
-## New in 0.5.1
+## New in 0.6
 
-History now keeps its copies in a folder you choose, which you can see in Finder. If History
-is on, PilcrowMD asks once where to keep them; Not Now turns History off and deletes nothing.
-Files over 50 MB are not opened, and before saving, PilcrowMD checks the file's contents on
-disk. All changes: [0.5.1 release notes](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.5.1).
+- **Favorites.** Click the star next to a note's name to keep the note in the new Favorites
+  tab of the file panel.
+- **Save automatically.** Off by default; turn it on in Settings › General. If another app
+  changed the file, nothing is overwritten: you see a banner and decide.
+- **See whether your text is saved.** The line at the bottom says so, with the time.
+- **Show in Finder.** Right-click a file in Favorites, Recent or My folders.
+- **Fixed:** after a failed save, older text could come back into a file at the next start.
+  This also happened in 0.5.1.
+
+All changes: [0.6 release notes](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.6).
+
+In 0.5.1: History keeps its copies in a folder you choose, which you can see in Finder
+([0.5.1 release notes](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.5.1)).
 
 In 0.4.1: History only for notes in My folders, and a fixed crash after Replace All
 ([0.4.1 release notes](https://github.com/pilcrowmd/pilcrow-mac/releases/tag/v0.4.1)).
@@ -183,7 +192,8 @@ updates by itself.
 ![An agent creates a report and edits a runbook; PilcrowMD marks them N and U and updates the open page](images/agent-folder.gif)
 
 If you are editing a file and an agent saves it too, PilcrowMD shows a banner and asks before
-saving: **Save As… / Overwrite / Cancel**. Cancel writes nothing.
+saving: **Save As… / Overwrite / Cancel**. Cancel writes nothing. With Save automatically on,
+PilcrowMD stops saving that note until you decide.
 
 ![You have an unsaved edit; the agent saves the same file; a banner warns you and saving asks first](images/agent-conflict.gif)
 
@@ -193,7 +203,7 @@ More: [Folders and agents](docs/folders-and-agents.md) · [AI agents use case](d
 
 ## Your files are safe
 
-- Nothing is written unless you edit. A save is all-or-nothing.
+- Nothing is written unless you edit, or choose Overwrite. A save is all-or-nothing.
 - Another app's changes are never overwritten without asking you.
 - No account, no tracking, no network. Mermaid diagrams are drawn on your Mac too.
 - Runs in Apple's App Sandbox: it reads and writes only the files and folders you give it.
@@ -237,16 +247,16 @@ your History folder, the one you chose; delete it yourself if you no longer want
 
 ## Known issues in this beta
 
-- **There is no autosave.** After a crash, PilcrowMD offers to restore edits you had not saved,
-  but save often.
+- **Autosave is off by default.** Turn on Save automatically in Settings › General. After a
+  crash, PilcrowMD offers to restore edits you had not saved.
 - **Mixed line endings become uniform when you save.** Files that use one style throughout
-  are saved exactly as they were.
+  are saved exactly as they were. With Save automatically on, a mixed file waits for your
+  first ⌘S.
 - **A lone carriage return becomes a line break** when you save.
 - **Saving breaks hard links.** Aliases and symbolic links are not affected.
 - **"Changed" marks go by date or size.** A tool that rewrites a file with exactly the same
   date and size is not marked as changed. Before saving, PilcrowMD does check the contents.
-- **Files over 50 MB are not opened.** The message does not yet give the reason: it only says
-  that the file could not be opened.
+- **Files over 50 MB are not opened.** The message says why.
 - **Only UTF-8 files open.** Other encodings are refused with a message saying so.
 - **Some characters do not draw inside maths:** curly double quotes and `\blacksquare`.
   The formula then shows as its source text; nothing is lost.

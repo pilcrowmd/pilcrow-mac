@@ -20,9 +20,9 @@ A quarterly review with real tables: numbers lined up on the right, totals in bo
 
 ## More pictures
 
-![Costs and customers, with the Warning callout](../../images/use-cases/business-2.png)
+![Costs and customers, with a Tip callout](../../images/use-cases/business-2.png)
 
-*Costs and customers, with the Warning callout.*
+*Costs and customers, with a Tip callout.*
 
 ![The same report in the Light theme](../../images/use-cases/business-3.png)
 

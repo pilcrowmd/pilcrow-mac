@@ -15,7 +15,7 @@ a **U**. If you have a report open, the page follows each save.
 | creates a file | it in the list with **N** |
 | rewrites a file | **U** on that file, and a count on its folder |
 | saves the note you are reading | the page reloads, keeping your place |
-| saves the note you are editing | a banner, and a choice before anything is overwritten |
+| saves the note you are editing | a banner, and a choice before anything is overwritten, also with Save automatically on |
 | deletes a file | it disappears from the list |
 
 Measured on the beta, for folders on your Mac's disk: a new file shows up 0.3 to 0.8 seconds after it is written.

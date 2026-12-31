@@ -26,6 +26,9 @@ working in. That choice stays until you click another folder.
 - Hidden files and folders (names starting with a dot) are not shown.
 - Folders reached through a symbolic link are not opened.
 
+**Favorites:** click the star next to a note's name, or right-click a file and choose **Add to
+Favorites**.
+
 **Remove a folder** with **−**. This only removes it from the list. Nothing on disk is touched.
 
 If a folder moves or its permission is lost, it stays in the list marked **Unavailable**,
@@ -69,6 +72,8 @@ Measured on the beta: a new file shows up **0.3 to 0.8 seconds** after it is wri
 - When you first add a folder, nothing is marked. Marks start from that moment.
 - Marks are kept when you quit and reopen the app.
 
+Right-click a file and choose **Show in Finder** to see where it is.
+
 "Changed" is decided by the file's modification time or its size. If a tool rewrites a
 file with exactly the same date and size, PilcrowMD cannot tell, and no mark appears.
 
@@ -99,7 +104,8 @@ A banner appears at the top of the document:
 - **Reload** throws away your edits and loads the other app's version. It asks first:
   *"Discard your changes?"*
 - **Save As…** keeps your edits in a new file. The other app's file is left as it is.
-- Or keep typing. When you save, you get a choice (below).
+- Or keep typing. When you save, you get a choice (below). With Save automatically on,
+  PilcrowMD stops saving that note until you decide.
 
 ![The banner: This file was changed by another app](../images/outside-change-banner.png)
 
@@ -114,7 +120,9 @@ and the file changed on disk, you see this box:
 |---|---|
 | **Cancel** (default, Esc) | Nothing is written. Your edits stay in the window. |
 | **Save As…** | Your edits go to a new file. The other app's file is untouched. |
-| **Overwrite** | Your version replaces the other app's version. |
+| **Overwrite** | The text you see is written to the file, also when you had not edited the note. If that fails, PilcrowMD says so and the note stays unsaved. |
+
+If the file changes again while the box is open, it asks again.
 
 ![The box: Save As, Overwrite, Cancel](../images/overwrite-box.png)
 
@@ -125,7 +133,8 @@ The whole sequence:
 ### The file is deleted by another app
 
 A banner says *"This file was deleted by another app. Use Save As… to keep it."*
-Your text stays in the window. Closing the window asks whether to save it.
+Your text stays in the window. Closing the window asks whether to save it. If
+another app then makes a new file with the same name, your text still counts as unsaved.
 
 ---
 
@@ -170,5 +179,6 @@ In a note opened from an added folder, Markdown links to other notes open them i
 - Web and email links open in your browser or mail app, only when you click them.
 - `[[wiki links]]` are **not** supported; they show as plain text.
 
-If you have unsaved edits, following a link or going Back asks first:
-*Save / Cancel / Don't Save*.
+If your text is not in the file, following a link or going Back asks first:
+*Save / Cancel / Don't Save*. With Save automatically on, it is normally saved without a
+question.

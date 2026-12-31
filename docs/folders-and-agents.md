@@ -112,7 +112,7 @@ A banner appears at the top of the document:
 When you press **⌘S**, close the window, quit, or leave the note through a link or **Back**,
 and the file changed on disk, you see this box:
 
-> **"plan.md" was changed by another app**
+> **plan.md was changed by another app**
 > If you overwrite it, the other app's changes are lost.
 > **[Save As…]** **[Overwrite]** **[Cancel]**
 
